@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eng/ Oufaa | Electronics Final Question Bank</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .arabic-text {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .circuit-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Live Status Bar -->
+  <header id="liveHeader" class="hidden sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+            EO
+          </div>
+          <div>
+            <div class="text-sm font-extrabold text-slate-900 tracking-tight leading-none">Eng/ Oufaa</div>
+            <div class="text-[11px] font-medium text-slate-500 mt-0.5">Electronics Final Bank</div>
+          </div>
+        </div>
+
+        <!-- Live Counters -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase">Solved</span>
+            <span id="statSolved" class="text-xs sm:text-sm font-extrabold text-slate-800">0/85</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">
+            <span class="text-[11px] font-semibold text-indigo-600 uppercase">Score</span>
+            <span id="statPercent" class="text-xs sm:text-sm font-extrabold text-indigo-700">0%</span>
+          </div>
+
+          <div class="flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="statRight" class="text-xs sm:text-sm font-extrabold text-emerald-700">0</span>
+          </div>
+
+          <div class="flex items-center gap-1 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg">
+            <svg class="w-3.5 h-3.5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span id="statWrong" class="text-xs sm:text-sm font-extrabold text-rose-700">0</span>
+          </div>
+
+          <button onclick="resetExam()" title="Reset Exam" class="ml-1 text-xs font-semibold text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden mt-2">
+        <div id="progressBar" class="bg-gradient-to-r from-indigo-600 to-blue-500 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Start Screen -->
+  <main id="startScreen" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="max-w-xl w-full bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-200/50 overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-6 py-8 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold tracking-wider uppercase mb-3">
+          <span>Prepared &amp; Programmed By</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Eng/ <span class="text-indigo-400">Oufaa</span>
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 font-medium">
+          Electronics Final Question Bank &amp; Circuit Problems
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+            <div class="text-xl sm:text-2xl font-extrabold text-indigo-600">85</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Total Questions</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+            <div class="text-xl sm:text-2xl font-extrabold text-blue-600">31</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Theory &amp; Terms</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+            <div class="text-xl sm:text-2xl font-extrabold text-emerald-600">54</div>
+            <div class="text-xs font-semibold text-slate-500 mt-0.5">Circuit Problems</div>
+          </div>
+        </div>
+
+        <!-- Filter Choice -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            Select Section to Practice
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="selectMode('all')" id="mode-all" class="mode-btn border-2 border-indigo-600 bg-indigo-50 text-indigo-800 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+              All Questions (85)
+            </button>
+            <button type="button" onclick="selectMode('theory')" id="mode-theory" class="mode-btn border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-semibold text-xs py-2.5 px-3 rounded-xl transition">
+              Theory &amp; Terms (31)
+            </button>
+            <button type="button" onclick="selectMode('problems')" id="mode-problems" class="mode-btn border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-semibold text-xs py-2.5 px-3 rounded-xl transition">
+              Problems Only (54)
+            </button>
+          </div>
+        </div>
+
+        <button onclick="startExam()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-base shadow-lg shadow-indigo-600/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+          <span>Start Exam Now</span>
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Exam Content -->
+  <section id="examContainer" class="hidden flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-6 space-y-5">
+    <!-- Filter Tabs inside Exam -->
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button onclick="filterQuestions('all')" id="tab-all" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+          All (85)
+        </button>
+        <button onclick="filterQuestions('mcq')" id="tab-mcq" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+          MCQ (21)
+        </button>
+        <button onclick="filterQuestions('complete')" id="tab-complete" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+          Complete (10)
+        </button>
+        <button onclick="filterQuestions('problems')" id="tab-problems" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+          Problems (54)
+        </button>
+      </div>
+      <div class="text-xs font-semibold text-slate-500">
+        Eng/ Oufaa • Instant Grading
+      </div>
+    </div>
+
+    <!-- Questions List -->
+    <div id="questionsList" class="space-y-4"></div>
+
+    <!-- Final Score Summary Card -->
+    <div id="summaryCard" class="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 text-center space-y-4 mt-8">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-indigo-100 text-indigo-600 font-extrabold text-lg">
+        EO
+      </div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Final Result Summary • Eng/ Oufaa</h2>
+      <p class="text-sm text-slate-500 max-w-md mx-auto">
+        Your live score updates automatically as you answer each question above.
+      </p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div id="sumTotal" class="text-xl font-extrabold text-slate-800">0/85</div>
+          <div class="text-xs font-semibold text-slate-500">Answered</div>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+          <div id="sumPercent" class="text-xl font-extrabold text-indigo-700">0%</div>
+          <div class="text-xs font-semibold text-indigo-600">Accuracy</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <div id="sumRight" class="text-xl font-extrabold text-emerald-700">0</div>
+          <div class="text-xs font-semibold text-emerald-600">Correct</div>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+          <div id="sumWrong" class="text-xl font-extrabold text-rose-700">0</div>
+          <div class="text-xs font-semibold text-rose-600">Wrong</div>
+        </div>
+      </div>
+      <div class="pt-3 flex justify-center gap-3">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+          Back to Top
+        </button>
+        <button onclick="resetExam()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition">
+          Restart Exam
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-6 text-center text-xs text-slate-400 font-medium border-t border-slate-200/70 mt-10 bg-white">
+    Eng/ Oufaa • Electronics Final Interactive Question Bank (85 Questions)
+  </footer>
+
+  <script>
+    // SVG Circuit Schematics for Circuit Problems
+    const CIRCUITS = {
+      ladder6: `<svg viewBox="0 0 380 120" class="w-full max-w-sm">
+        <rect x="4" y="4" width="372" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <line x1="40" y1="25" x2="40" y2="50" stroke="#0f172a" stroke-width="2"/>
+        <line x1="26" y1="50" x2="54" y2="50" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="33" y1="57" x2="47" y2="57" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="26" y1="64" x2="54" y2="64" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="33" y1="71" x2="47" y2="71" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="40" y1="71" x2="40" y2="95" stroke="#0f172a" stroke-width="2"/>
+        <text x="15" y="64" font-size="11" font-weight="bold" fill="#1e293b">E</text>
+        <line x1="40" y1="25" x2="330" y2="25" stroke="#0f172a" stroke-width="2"/>
+        <line x1="40" y1="95" x2="330" y2="95" stroke="#0f172a" stroke-width="2"/>
+        <rect x="65" y="19" width="42" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="77" y="14" font-size="10" font-weight="bold" fill="#3730a3">R1=3Ω</text>
+        <rect x="165" y="19" width="42" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="177" y="14" font-size="10" font-weight="bold" fill="#3730a3">R3=3Ω</text>
+        <rect x="265" y="19" width="42" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="277" y="14" font-size="10" font-weight="bold" fill="#3730a3">R5=3Ω</text>
+        <line x1="135" y1="25" x2="135" y2="95" stroke="#0f172a" stroke-width="2"/>
+        <rect x="129" y="42" width="12" height="36" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="144" y="63" font-size="10" font-weight="bold" fill="#92400e">R2=3Ω</text>
+        <line x1="235" y1="25" x2="235" y2="95" stroke="#0f172a" stroke-width="2"/>
+        <rect x="229" y="42" width="12" height="36" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="244" y="63" font-size="10" font-weight="bold" fill="#92400e">R4=3Ω</text>
+        <line x1="330" y1="25" x2="330" y2="95" stroke="#0f172a" stroke-width="2"/>
+        <rect x="324" y="42" width="12" height="36" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="339" y="63" font-size="10" font-weight="bold" fill="#92400e">R6=3Ω</text>
+      </svg>`,
+
+      bridge4: `<svg viewBox="0 0 320 120" class="w-full max-w-xs">
+        <rect x="4" y="4" width="312" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <line x1="50" y1="22" x2="50" y2="98" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="50" cy="60" r="14" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="45" y="64" font-size="11" font-weight="bold" fill="#0f172a">E</text>
+        <line x1="50" y1="22" x2="250" y2="22" stroke="#0f172a" stroke-width="2"/>
+        <line x1="50" y1="98" x2="250" y2="98" stroke="#0f172a" stroke-width="2"/>
+        <line x1="150" y1="22" x2="150" y2="98" stroke="#0f172a" stroke-width="2"/>
+        <rect x="144" y="30" width="12" height="22" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="110" y="45" font-size="10" font-weight="bold" fill="#3730a3">R1=3Ω</text>
+        <circle cx="150" cy="60" r="3" fill="#dc2626"/>
+        <text x="136" y="64" font-size="10" font-weight="bold" fill="#dc2626">A</text>
+        <rect x="144" y="68" width="12" height="22" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="110" y="83" font-size="10" font-weight="bold" fill="#3730a3">R2=3Ω</text>
+        <line x1="250" y1="22" x2="250" y2="98" stroke="#0f172a" stroke-width="2"/>
+        <rect x="244" y="30" width="12" height="22" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="260" y="45" font-size="10" font-weight="bold" fill="#92400e">R3=3Ω</text>
+        <circle cx="250" cy="60" r="3" fill="#dc2626"/>
+        <text x="258" y="64" font-size="10" font-weight="bold" fill="#dc2626">B</text>
+        <rect x="244" y="68" width="12" height="22" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="260" y="83" font-size="10" font-weight="bold" fill="#92400e">R4=3Ω</text>
+      </svg>`,
+
+      series14: `<svg viewBox="0 0 340 115" class="w-full max-w-sm">
+        <rect x="4" y="4" width="332" height="107" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <rect x="55" y="20" width="230" height="75" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <rect x="35" y="42" width="40" height="30" fill="#f8fafc"/>
+        <line x1="42" y1="52" x2="68" y2="52" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="48" y1="62" x2="62" y2="62" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="10" y="60" font-size="11" font-weight="bold" fill="#1e293b">VT = ?</text>
+        <rect x="135" y="14" width="60" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="143" y="12" font-size="10" font-weight="bold" fill="#3730a3">R1 = 2Ω</text>
+        <rect x="279" y="42" width="12" height="32" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="295" y="61" font-size="10" font-weight="bold" fill="#3730a3">R2=3Ω</text>
+        <rect x="135" y="89" width="60" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="143" y="108" font-size="10" font-weight="bold" fill="#3730a3">R3 = 5Ω</text>
+        <text x="85" y="45" font-size="11" font-weight="bold" fill="#dc2626">I = 10 A →</text>
+      </svg>`,
+
+      series20: `<svg viewBox="0 0 320 115" class="w-full max-w-xs">
+        <rect x="4" y="4" width="312" height="107" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <rect x="65" y="22" width="190" height="70" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <rect x="45" y="44" width="40" height="26" fill="#f8fafc"/>
+        <line x1="52" y1="52" x2="78" y2="52" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="58" y1="62" x2="72" y2="62" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="10" y="60" font-size="11" font-weight="bold" fill="#1e293b">VT=120V</text>
+        <rect x="130" y="16" width="55" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="115" y="13" font-size="10" font-weight="bold" fill="#3730a3">R1=5Ω (P1=80W)</text>
+        <rect x="249" y="42" width="12" height="32" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="266" y="61" font-size="10" font-weight="bold" fill="#92400e">R2 = ?</text>
+      </svg>`,
+
+      parallel21: `<svg viewBox="0 0 320 115" class="w-full max-w-xs">
+        <rect x="4" y="4" width="312" height="107" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <line x1="40" y1="22" x2="250" y2="22" stroke="#0f172a" stroke-width="2"/>
+        <line x1="40" y1="92" x2="250" y2="92" stroke="#0f172a" stroke-width="2"/>
+        <text x="12" y="60" font-size="11" font-weight="bold" fill="#1e293b">110V</text>
+        <text x="65" y="16" font-size="10" font-weight="bold" fill="#dc2626">IT = 20A →</text>
+        <line x1="150" y1="22" x2="150" y2="92" stroke="#0f172a" stroke-width="2"/>
+        <rect x="144" y="42" width="12" height="30" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="112" y="60" font-size="10" font-weight="bold" fill="#3730a3">I1=12A</text>
+        <line x1="250" y1="22" x2="250" y2="92" stroke="#0f172a" stroke-width="2"/>
+        <rect x="244" y="42" width="12" height="30" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="260" y="60" font-size="10" font-weight="bold" fill="#92400e">I2 = ?</text>
+      </svg>`,
+
+      parallel23: `<svg viewBox="0 0 320 110" class="w-full max-w-xs">
+        <rect x="4" y="4" width="312" height="102" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <line x1="40" y1="22" x2="270" y2="22" stroke="#0f172a" stroke-width="2"/>
+        <line x1="40" y1="88" x2="270" y2="88" stroke="#0f172a" stroke-width="2"/>
+        <line x1="95" y1="22" x2="95" y2="88" stroke="#0f172a" stroke-width="2"/>
+        <rect x="89" y="40" width="12" height="30" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="104" y="59" font-size="10" font-weight="bold" fill="#3730a3">2Ω</text>
+        <line x1="180" y1="22" x2="180" y2="88" stroke="#0f172a" stroke-width="2"/>
+        <rect x="174" y="40" width="12" height="30" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="189" y="59" font-size="10" font-weight="bold" fill="#3730a3">4Ω</text>
+        <line x1="270" y1="22" x2="270" y2="88" stroke="#0f172a" stroke-width="2"/>
+        <rect x="264" y="40" width="12" height="30" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="279" y="59" font-size="10" font-weight="bold" fill="#3730a3">8Ω</text>
+      </svg>`,
+
+      kcl29: `<svg viewBox="0 0 340 115" class="w-full max-w-sm">
+        <rect x="4" y="4" width="332" height="107" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <line x1="30" y1="25" x2="290" y2="25" stroke="#0f172a" stroke-width="2"/>
+        <line x1="30" y1="90" x2="290" y2="90" stroke="#0f172a" stroke-width="2"/>
+        <text x="35" y="18" font-size="10" font-weight="bold" fill="#dc2626">IT=30A →</text>
+        <text x="145" y="18" font-size="10" font-weight="bold" fill="#2563eb">I4=? →</text>
+        <line x1="115" y1="25" x2="115" y2="90" stroke="#0f172a" stroke-width="2"/>
+        <rect x="109" y="42" width="12" height="30" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="72" y="60" font-size="10" font-weight="bold" fill="#3730a3">I1=12A</text>
+        <line x1="205" y1="25" x2="205" y2="90" stroke="#0f172a" stroke-width="2"/>
+        <rect x="199" y="42" width="12" height="30" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="162" y="60" font-size="10" font-weight="bold" fill="#3730a3">I2=10A</text>
+        <line x1="290" y1="25" x2="290" y2="90" stroke="#0f172a" stroke-width="2"/>
+        <rect x="284" y="42" width="12" height="30" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="299" y="60" font-size="10" font-weight="bold" fill="#92400e">I3=?</text>
+      </svg>`,
+
+      superpos32: `<svg viewBox="0 0 340 115" class="w-full max-w-sm">
+        <rect x="4" y="4" width="332" height="107" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <rect x="45" y="22" width="250" height="72" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <line x1="170" y1="22" x2="170" y2="94" stroke="#0f172a" stroke-width="2"/>
+        <text x="8" y="60" font-size="10" font-weight="bold" fill="#1e293b">V1=3V</text>
+        <text x="300" y="60" font-size="10" font-weight="bold" fill="#1e293b">V2=4.5V</text>
+        <rect x="85" y="16" width="42" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="90" y="13" font-size="10" font-weight="bold" fill="#3730a3">R1=1Ω</text>
+        <rect x="210" y="16" width="42" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="215" y="13" font-size="10" font-weight="bold" fill="#3730a3">R2=1Ω</text>
+        <rect x="164" y="44" width="12" height="30" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="180" y="62" font-size="10" font-weight="bold" fill="#92400e">R3=1Ω</text>
+      </svg>`,
+
+      thevenin33: `<svg viewBox="0 0 320 110" class="w-full max-w-xs">
+        <rect x="4" y="4" width="312" height="102" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <line x1="55" y1="22" x2="265" y2="22" stroke="#0f172a" stroke-width="2"/>
+        <line x1="55" y1="88" x2="265" y2="88" stroke="#0f172a" stroke-width="2"/>
+        <line x1="55" y1="22" x2="55" y2="88" stroke="#0f172a" stroke-width="2"/>
+        <text x="12" y="58" font-size="10" font-weight="bold" fill="#1e293b">V=10V</text>
+        <rect x="105" y="16" width="45" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="110" y="13" font-size="10" font-weight="bold" fill="#3730a3">R1=4Ω</text>
+        <line x1="195" y1="22" x2="195" y2="88" stroke="#0f172a" stroke-width="2"/>
+        <rect x="189" y="40" width="12" height="30" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="150" y="58" font-size="10" font-weight="bold" fill="#92400e">R2=6Ω</text>
+        <circle cx="265" cy="22" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="273" y="25" font-size="11" font-weight="bold" fill="#dc2626">a</text>
+        <circle cx="265" cy="88" r="3.5" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <text x="273" y="91" font-size="11" font-weight="bold" fill="#dc2626">b</text>
+      </svg>`,
+
+      mesh36: `<svg viewBox="0 0 340 115" class="w-full max-w-sm">
+        <rect x="4" y="4" width="332" height="107" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <rect x="50" y="22" width="240" height="72" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <line x1="170" y1="22" x2="170" y2="94" stroke="#0f172a" stroke-width="2"/>
+        <text x="6" y="60" font-size="10" font-weight="bold" fill="#1e293b">VA=58V</text>
+        <text x="295" y="60" font-size="10" font-weight="bold" fill="#1e293b">VB=10V</text>
+        <rect x="85" y="16" width="44" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="90" y="13" font-size="10" font-weight="bold" fill="#3730a3">R1=4Ω</text>
+        <rect x="210" y="16" width="44" height="12" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5"/>
+        <text x="215" y="13" font-size="10" font-weight="bold" fill="#3730a3">R3=2Ω</text>
+        <rect x="164" y="44" width="12" height="30" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+        <text x="180" y="62" font-size="10" font-weight="bold" fill="#92400e">R2=3Ω</text>
+      </svg>`
+    };
+
+    const QUESTIONS = [
+      // Section 1: MCQ (21 Questions)
+      {
+        id: 1, category: 'mcq',
+        q: "1. The ability of a charge to do work is its ________.",
+        options: ["potential", "current", "electromotive force", "Resistance"],
+        ans: 0,
+        exp: "الجهد الكهربي (Potential) هو قدرة الشحنة الكهربية على بذل شغل."
+      },
+      {
+        id: 2, category: 'mcq',
+        q: "2. When one charge is different from the other, there is a ________ of potential.",
+        options: ["difference", "potential", "current", "battery"],
+        ans: 0,
+        exp: "اختلاف مقدار الشحنة بين نقطتين ينشئ فرق جهد (Difference of potential) بينهما."
+      },
+      {
+        id: 3, category: 'mcq',
+        q: "3. The unit of potential difference is the ________.",
+        options: ["Volt", "Ampere", "Resistance", "Meter"],
+        ans: 0,
+        exp: "وحدة قياس فرق الجهد الكهربي هي الفولت (Volt)."
+      },
+      {
+        id: 4, category: 'mcq',
+        q: "4. The sum of potential differences of all charges is called ________.",
+        options: ["Magnetic effect", "Volt", "Resistance", "electromotive force"],
+        ans: 3,
+        exp: "مجموع فروق الجهد لجميع الشحنات يُسمى القوة الدافعة الكهربية (Electromotive Force - EMF)."
+      },
+      {
+        id: 5, category: 'mcq',
+        q: "5. The movement of charges produces ________.",
+        options: ["potential", "volt", "current", "resistance"],
+        ans: 2,
+        exp: "حركة وسريان الشحنات الكهربية ينتج عنها التيار الكهربي (Current)."
+      },
+      {
+        id: 6, category: 'mcq',
+        q: "6. A greater amount of moving charges means a ________ value for the current.",
+        options: ["same", "lower", "opposite", "higher"],
+        ans: 3,
+        exp: "كلما زادت كمية الشحنات المتحركة، زادت شدة التيار الكهربي (Higher value)."
+      },
+      {
+        id: 7, category: 'mcq',
+        q: "7. When the potential difference is zero, the value of current is ________.",
+        options: ["zero", "infinity", "two", "-ve infinity"],
+        ans: 0,
+        exp: "عند انعدام فرق الجهد (Zero) تتوقف حركة الشحنات وتصبح قيمة التيار صفراً."
+      },
+      {
+        id: 8, category: 'mcq',
+        q: "8. The rate of flow of charge is called ________.",
+        options: ["current", "voltage", "magnetic field", "ampere"],
+        ans: 0,
+        exp: "معدل تدفق الشحنة الكهربية بالنسبة للزمن هو تعريف التيار الكهربي (Current)."
+      },
+      {
+        id: 9, category: 'mcq',
+        q: "9. The direction of the conventional flow of current is from a point of ________ to negative.",
+        options: ["negative", "-ve infinity", "positive", "+ve infinity"],
+        ans: 2,
+        exp: "الاتجاه الاصطلاحي للتيار الكهربي يسري من القطب الموجب (Positive) إلى السالب."
+      },
+      {
+        id: 10, category: 'mcq',
+        q: "10. Electron flow is opposite in direction to ________ flow.",
+        options: ["negative", "-ve infinity", "positive", "conventional"],
+        ans: 3,
+        exp: "حركة الإلكترونات الفعلية (من السالب للموجب) تكون عكس الاتجاه الاصطلاحي للتيار (Conventional flow)."
+      },
+      {
+        id: 11, category: 'mcq',
+        q: "11. Direct current (dc) has just ________ direction.",
+        options: ["alternating", "opposite", "same", "one"],
+        ans: 3,
+        exp: "التيار المستمر (DC) يسري في اتجاه واحد ثابت فقط (One direction)."
+      },
+      {
+        id: 12, category: 'mcq',
+        q: "12. A ________ is an example of a dc voltage source.",
+        options: ["battery", "car", "machine", "motor"],
+        ans: 0,
+        exp: "البطارية (Battery) هي المثال الأشهر لمصدر الجهد المستمر (DC)."
+      },
+      {
+        id: 13, category: 'mcq',
+        q: "13. An alternating current (ac) ________ its polarity.",
+        options: ["generate", "reverse", "same", "one"],
+        ans: 1,
+        exp: "التيار المتردد (AC) يعكس قطبيته (Reverse) واتجاهه بصفة دورية."
+      },
+      {
+        id: 14, category: 'mcq',
+        q: "14. Which of the following describes the part of a waveform that does not repeat or duplicate itself?",
+        options: ["peak", "frequency", "cycle", "RMS value"],
+        ans: 2,
+        exp: "الدورة الكاملة (Cycle) هي الجزء الأساسي من الموجة الذي لا يكرر نفسه داخل الدورة الواحدة."
+      },
+      {
+        id: 15, category: 'mcq',
+        q: "15. Board used for testing and experimenting and to try out an idea with no soldering.",
+        options: ["Stripboard", "Breadboard", "RadioShack", "IC spacing PC board"],
+        ans: 1,
+        exp: "لوحة التجارب (Breadboard) تُستخدم لاختبار الدوائر الإلكترونية وتجربتها بدون لحام."
+      },
+      {
+        id: 16, category: 'mcq',
+        q: "16. Board is unlike breadboard, permanent soldered circuit and requires no special preparation other than cutting to size needed.",
+        options: ["Stripboard", "Breadboard", "RadioShack", "PCB"],
+        ans: 0,
+        exp: "لوحة الشرائح النحاسية (Stripboard) تُستخدم للدوائر الملحومة الدائمة وتحتاج فقط لقصها بالمقاس المطلوب."
+      },
+      {
+        id: 17, category: 'mcq',
+        q: "17. Board is not recommended if you are a beginner.",
+        options: ["Stripboard", "Breadboard", "RadioShack", "PCB"],
+        ans: 3,
+        exp: "اللوحات المطبوعة (PCB) لا يُنصح بها للمبتدئين لأنها تتطلب تصميماً وحفراً ولحاماً دقيقاً."
+      },
+      {
+        id: 18, category: 'mcq',
+        q: "18. Software used to draw a circuit and design your PC board.",
+        options: ["ASL", "Photoshop", "Revit", "CAD"],
+        ans: 3,
+        exp: "برامج التصميم بمساعدة الحاسوب (CAD) تُستخدم لرسم الدوائر وتصميم الـ PCB."
+      },
+      {
+        id: 19, category: 'mcq',
+        q: "19. The third terminal in a potentiometer is called ________.",
+        options: ["Wiper arm", "Rheostat", "tapper", "all the answers"],
+        ans: 0,
+        exp: "الطرف الثالث المتحرك في المقاومة المتغيرة (Potentiometer) يُسمى ذراع التلامس (Wiper arm)."
+      },
+      {
+        id: 20, category: 'mcq',
+        q: "20. The three terminals configuration of a potentiometer is used to adjust ________.",
+        options: ["Current", "volt", "multimeter", "resistance only"],
+        ans: 1,
+        exp: "توصيل الأطراف الثلاثة للمقاومة المتغيرة يعمل كمجزئ جهد لضبط الجهد (Volt)."
+      },
+      {
+        id: 21, category: 'mcq',
+        q: "21. In a potentiometer, the ________ resistance, the ________ current.",
+        options: ["greater - greater", "smaller - smaller", "greater - smaller", "a & b"],
+        ans: 2,
+        exp: "حسب قانون أوم، كلما زادت المقاومة (Greater) قلّ التيار المار (Smaller)."
+      },
+
+      // Section 2: Complete Converted to MCQ (10 Questions)
+      {
+        id: 22, category: 'complete',
+        q: "22. [Complete] Electrons move about the nucleus of an atom in paths which are called ________.",
+        options: ["shells", "protons", "neutrons", "molecules"],
+        ans: 0,
+        exp: "تتحرك الإلكترونات حول نواة الذرة في مدارات أو أغلفة طاقة تُسمى (Shells)."
+      },
+      {
+        id: 23, category: 'complete',
+        q: "23. [Complete] The nucleus of an atom consists of particles called ________.",
+        options: ["electrons and ions", "protons and neutrons", "shells and orbits", "atoms and molecules"],
+        ans: 1,
+        exp: "تتكون نواة الذرة من جسيمات موجبة ومتعادلة تُسمى البروتونات والنيوترونات (Protons and neutrons)."
+      },
+      {
+        id: 24, category: 'complete',
+        q: "24. [Complete] The number of protons in the nucleus of an atom is known as the ________ of that atom.",
+        options: ["atomic weight", "atomic number", "energy level", "valence shell"],
+        ans: 1,
+        exp: "عدد البروتونات داخل نواة الذرة يُعرف بالعدد الذري (Atomic number)."
+      },
+      {
+        id: 25, category: 'complete',
+        q: "25. [Complete] When all the atoms within a substance are alike, the substance is called a ________.",
+        options: ["compound", "chemical element", "mixture", "molecule"],
+        ans: 1,
+        exp: "المادة التي تتكون من نوع واحد متشابه من الذرات تُسمى عنصراً كيميائياً (Chemical element)."
+      },
+      {
+        id: 26, category: 'complete',
+        q: "26. [Complete] A ________ is the smallest particle of a compound which retains all the properties of that compound.",
+        options: ["proton", "neutron", "molecule", "electron"],
+        ans: 2,
+        exp: "الجزيء (Molecule) هو أصغر وحدة من المركب تحتفظ بجميع خواصه الكيميائية."
+      },
+      {
+        id: 27, category: 'complete',
+        q: "27. [Complete] The energy level of an electron is determined by its ________ from the nucleus of an atom.",
+        options: ["charge", "distance", "mass", "spin"],
+        ans: 1,
+        exp: "يتحدد مستوى طاقة الإلكترون بناءً على بُعده (Distance) عن نواة الذرة."
+      },
+      {
+        id: 28, category: 'complete',
+        q: "28. [Complete] If a neutral atom gains electrons, it becomes a ________.",
+        options: ["positive ion", "negative ion", "neutron", "chemical element"],
+        ans: 1,
+        exp: "عندما تكتسب الذرة المتعادلة إلكترونات سالبة تتحول إلى أيون سالب (Negative ion)."
+      },
+      {
+        id: 29, category: 'complete',
+        q: "29. [Complete] If a neutral atom loses electrons, it becomes a ________.",
+        options: ["positive ion", "negative ion", "molecule", "compound"],
+        ans: 0,
+        exp: "عندما تفقد الذرة المتعادلة إلكترونات تتحول إلى أيون موجب (Positive ion)."
+      },
+      {
+        id: 30, category: 'complete',
+        q: "30. [Complete] Unlike charges ________ each other, while like charges ________ each other.",
+        options: ["repel / attract", "attract / repel", "neutralize / attract", "repel / ignore"],
+        ans: 1,
+        exp: "الشحنات المختلفة تتجاذب (Attract)، بينما الشحنات المتشابهة تتنافر (Repel)."
+      },
+      {
+        id: 31, category: 'complete',
+        q: "31. [Complete] A charged object is surrounded by an ________.",
+        options: ["magnetic core", "electrostatic field", "electric current", "atomic nucleus"],
+        ans: 1,
+        exp: "يُحاط أي جسم مشحون بمجال كهروستاتيكي (Electrostatic field)."
+      },
+
+      // Section 3: Circuit & Electrical Problems (54 Problems)
+      {
+        id: 32, category: 'problems',
+        q: "32. [Problem 1] Find the frequency (f) and the RMS voltage value for a waveform that has a 50V peak and a time per cycle of 0.25 seconds.",
+        options: ["f = 4 Hz, Vrms = 35.36 V", "f = 0.25 Hz, Vrms = 50 V", "f = 4 Hz, Vrms = 70.7 V", "f = 2 Hz, Vrms = 25 V"],
+        ans: 0,
+        exp: "f = 1 / T = 1 / 0.25 = 4 Hz | Vrms = 0.707 × Vpeak = 0.707 × 50 = 35.36 V."
+      },
+      {
+        id: 33, category: 'problems',
+        q: "33. [Problem 2] A relay causes a breaker to operate to clear a line fault after 25 cycles. How long does the fault current exist before the breaker opens assuming the system operates at 60 Hz?",
+        options: ["0.42 s (≈ 0.4 s)", "2.4 s", "1.5 s", "0.016 s"],
+        ans: 0,
+        exp: "T = 1 / f = 1 / 60 s | Total time t = 25 × (1 / 60) = 0.416 s ≈ 0.4 s."
+      },
+      {
+        id: 34, category: 'problems',
+        q: "34. [Problem 3] A stereo receiver applies a peak AC voltage of 34 V to a speaker behaving as an 8.0 Ω resistor. Determine (a) rms voltage, (b) rms current, and (c) average power.",
+        options: ["Vrms = 24 V, Irms = 3 A, P = 72 W", "Vrms = 34 V, Irms = 4.25 A, P = 144.5 W", "Vrms = 17 V, Irms = 2.12 A, P = 36 W", "Vrms = 24 V, Irms = 6 A, P = 144 W"],
+        ans: 0,
+        exp: "Vrms = 0.707 × 34 = 24 V | Irms = 24 / 8 = 3 A | P = Vrms × Irms = 24 × 3 = 72 W."
+      },
+      {
+        id: 35, category: 'problems',
+        q: "35. [Problem 4] What is the power delivered to an iron that has a resistance of 24 Ω which is plugged into a 120 V outlet?",
+        options: ["600 W", "5 W", "2880 W", "144 W"],
+        ans: 0,
+        exp: "P = V² / R = (120)² / 24 = 14400 / 24 = 600 W."
+      },
+      {
+        id: 36, category: 'problems',
+        q: "36. [Problem 5] What is the energy consumed (in Joules) by a 100 watt light bulb in 5 hours?",
+        options: ["1,800,000 J", "500 J", "30,000 J", "180,000 J"],
+        ans: 0,
+        exp: "t = 5 × 3600 = 18000 s | Energy E = P × t = 100 × 18000 = 1,800,000 Joules."
+      },
+      {
+        id: 37, category: 'problems',
+        q: "37. [Problem 6] If you used an average power of 1440 watts for 30 days, what would your monthly bill be at a cost of $0.12 per kWh?",
+        options: ["$124.42 (1036.8 kWh)", "$51.84 (432 kWh)", "$14.40 (120 kWh)", "$248.83 (2073.6 kWh)"],
+        ans: 0,
+        exp: "Energy = 1.44 kW × (30 × 24 h) = 1036.8 kWh | Bill = 1036.8 × 0.12 = $124.416."
+      },
+      {
+        id: 38, category: 'problems',
+        q: "38. [Problem 7] Vs = 15 V and R1 = 680 Ω, R2 = 820 Ω, R3 = 1 kΩ connected in series. Find total current I(T).",
+        options: ["0.006 A (6 mA)", "0.015 A (15 mA)", "0.05 A (50 mA)", "0.002 A (2 mA)"],
+        ans: 0,
+        exp: "RT = 680 + 820 + 1000 = 2500 Ω | I(T) = 15 / 2500 = 0.006 A (6 mA)."
+      },
+      {
+        id: 39, category: 'problems',
+        q: "39. [Problem 8] Vs = 15 V and R1 = 680 Ω, R2 = 820 Ω, R3 = 1 kΩ connected in parallel. Find total current I(T).",
+        options: ["0.055 A (≈ 0.05 A)", "0.006 A (6 mA)", "0.015 A (15 mA)", "0.12 A (120 mA)"],
+        ans: 0,
+        exp: "I1 = 15/680 = 0.022 A, I2 = 15/820 = 0.0183 A, I3 = 15/1000 = 0.015 A | IT = 0.055 A (≈ 0.05 A)."
+      },
+      {
+        id: 40, category: 'problems',
+        q: "40. [Problem 9] Vs = 10 V connected to R1 = 820 Ω in series with parallel combination of R2 = 680 Ω and R3 = 680 Ω. Find RT, I(T), and branch currents I2, I3.",
+        options: ["RT = 1160 Ω, IT = 0.0086 A, I2 = I3 = 0.0043 A", "RT = 2180 Ω, IT = 0.0045 A, I2 = I3 = 0.0022 A", "RT = 1500 Ω, IT = 0.0066 A, I2 = I3 = 0.0033 A", "RT = 820 Ω, IT = 0.012 A, I2 = I3 = 0.006 A"],
+        ans: 0,
+        exp: "R2||R3 = 680 / 2 = 340 Ω | RT = 820 + 340 = 1160 Ω | IT = 10 / 1160 = 0.0086 A | I2 = I3 = 0.0086 / 2 = 0.0043 A."
+      },
+      {
+        id: 41, category: 'problems',
+        q: "41. [Problem 10] Vs = 15 V connected in series with R1 = 820 Ω and R2 = 680 Ω. Find V1 and V2.",
+        options: ["V1 = 8.2 V, V2 = 6.8 V", "V1 = 6.8 V, V2 = 8.2 V", "V1 = 7.5 V, V2 = 7.5 V", "V1 = 10 V, V2 = 5 V"],
+        ans: 0,
+        exp: "RT = 820 + 680 = 1500 Ω | I = 15 / 1500 = 0.01 A | V1 = 0.01 × 820 = 8.2 V | V2 = 0.01 × 680 = 6.8 V."
+      },
+      {
+        id: 42, category: 'problems',
+        q: "42. [Problem 11] An AC circuit is supplied by a 120 V source and contains a pure resistance of 20 Ω. What is the energy consumed (in Joules) in 10 hours?",
+        options: ["25,920,000 J", "7,200 J", "2,592,000 J", "720,000 J"],
+        ans: 0,
+        exp: "P = V² / R = 120² / 20 = 720 W | t = 10 × 3600 = 36,000 s | E = 720 × 36,000 = 25,920,000 J."
+      },
+      {
+        id: 43, category: 'problems',
+        q: "43. [Problem 12] Find R total in the ladder circuit shown below if all resistors (R1 to R6) are equal to 3 Ω.",
+        svg: CIRCUITS.ladder6,
+        options: ["4.7 Ω", "18 Ω", "9 Ω", "3 Ω"],
+        ans: 0,
+        exp: "من اليمين لليسار: (R5+R6)=6Ω توازي مع R4=3Ω يعطي 2Ω، + R3(3Ω)=5Ω توازي مع R2=3Ω يعطي 1.875Ω، + R1(3Ω) = 4.875 Ω (≈ 4.7 Ω في نموذج الإجابة)."
+      },
+      {
+        id: 44, category: 'problems',
+        q: "44. [Problem 13] Find R total in the circuit shown below if all resistors (R1 to R4) are equal to 3 Ω.",
+        svg: CIRCUITS.bridge4,
+        options: ["3 Ω", "12 Ω", "6 Ω", "1.5 Ω"],
+        ans: 0,
+        exp: "الفرع الأول (R1+R2 = 6Ω) توازي مع الفرع الثاني (R3+R4 = 6Ω) ← RT = 6 / 2 = 3 Ω."
+      },
+      {
+        id: 45, category: 'problems',
+        q: "45. [Problem 14] Find the voltage VT needed so that a current of 10 A will flow through the series circuit shown (R1=2Ω, R2=3Ω, R3=5Ω).",
+        svg: CIRCUITS.series14,
+        options: ["100 V", "10 V", "50 V", "20 V"],
+        ans: 0,
+        exp: "RT = 2 + 3 + 5 = 10 Ω | VT = I × RT = 10 × 10 = 100 V."
+      },
+      {
+        id: 46, category: 'problems',
+        q: "46. [Problem 15] In the previous series circuit (I = 10 A, R1=2Ω, R2=3Ω, R3=5Ω), find the voltage drops V1, V2, and V3.",
+        svg: CIRCUITS.series14,
+        options: ["V1 = 20 V, V2 = 30 V, V3 = 50 V", "V1 = 50 V, V2 = 30 V, V3 = 20 V", "V1 = 10 V, V2 = 20 V, V3 = 70 V", "V1 = 33.3 V, V2 = 33.3 V, V3 = 33.3 V"],
+        ans: 0,
+        exp: "V1 = 10×2 = 20 V | V2 = 10×3 = 30 V | V3 = 10×5 = 50 V (Sum = 100 V)."
+      },
+      {
+        id: 47, category: 'problems',
+        q: "47. [Problem 16] What is the total resistance of three 20 Ω resistors connected in series?",
+        options: ["60 Ω", "6.67 Ω", "20 Ω", "40 Ω"],
+        ans: 0,
+        exp: "RT = R1 + R2 + R3 = 20 + 20 + 20 = 60 Ω."
+      },
+      {
+        id: 48, category: 'problems',
+        q: "48. [Problem 17] A 3-Ω, a 5-Ω, and a 4-Ω resistor are connected in series across a battery. The voltage drop across the 3-Ω resistor is 6 V. What is the battery voltage?",
+        options: ["24 V", "12 V", "18 V", "36 V"],
+        ans: 0,
+        exp: "I = V1 / R1 = 6 / 3 = 2 A | RT = 3 + 5 + 4 = 12 Ω | VT = 2 × 12 = 24 V."
+      },
+      {
+        id: 49, category: 'problems',
+        q: "49. [Problem 18] If three resistors are connected in series across a 12-V battery and the voltage drops across two resistors are 3 V and 7 V, what is the voltage drop across the third resistor?",
+        options: ["2 V", "10 V", "4 V", "5 V"],
+        ans: 0,
+        exp: "V3 = VT - (V1 + V2) = 12 - (3 + 7) = 2 V."
+      },
+      {
+        id: 50, category: 'problems',
+        q: "50. [Problem 19] A lamp using 10 V, a 10 Ω resistor drawing 4 A, and a 24-V motor are connected in series. Find the total voltage VT and total resistance RT.",
+        options: ["VT = 74 V, RT = 18.5 Ω", "VT = 34 V, RT = 8.5 Ω", "VT = 44 V, RT = 11 Ω", "VT = 74 V, RT = 10 Ω"],
+        ans: 0,
+        exp: "V_resistor = 4 × 10 = 40 V | VT = 10 + 40 + 24 = 74 V | RT = VT / I = 74 / 4 = 18.5 Ω."
+      },
+      {
+        id: 51, category: 'problems',
+        q: "51. [Problem 20] In the series circuit shown (VT = 120 V, R1 = 5 Ω, P1 = 80 W), find I, V1, V2, P2, and R2.",
+        svg: CIRCUITS.series20,
+        options: ["I = 4 A, V1 = 20 V, V2 = 100 V, P2 = 400 W, R2 = 25 Ω", "I = 2 A, V1 = 10 V, V2 = 110 V, P2 = 220 W, R2 = 55 Ω", "I = 4 A, V1 = 40 V, V2 = 80 V, P2 = 320 W, R2 = 20 Ω", "I = 5 A, V1 = 25 V, V2 = 95 V, P2 = 475 W, R2 = 19 Ω"],
+        ans: 0,
+        exp: "I = √(P1/R1) = √(80/5) = 4 A | V1 = 4×5 = 20 V | V2 = 120 - 20 = 100 V | P2 = 100×4 = 400 W | R2 = 100/4 = 25 Ω."
+      },
+      {
+        id: 52, category: 'problems',
+        q: "52. [Problem 21] Two branches R1 and R2 across a 110-V line draw a total current IT = 20 A. Branch R1 takes 12 A. What is the current I2 in branch R2?",
+        svg: CIRCUITS.parallel21,
+        options: ["8 A", "32 A", "12 A", "10 A"],
+        ans: 0,
+        exp: "I2 = IT - I1 = 20 - 12 = 8 A."
+      },
+      {
+        id: 53, category: 'problems',
+        q: "53. [Problem 22] A parallel 120-V kitchen circuit has a coffee maker (15 Ω), toaster (15 Ω), and frying pan (12 Ω). Find branch currents I1, I2, I3 and total current IT.",
+        options: ["I1 = 8 A, I2 = 8 A, I3 = 10 A, IT = 26 A", "I1 = 8 A, I2 = 8 A, I3 = 10 A, IT = 10 A", "I1 = 10 A, I2 = 10 A, I3 = 8 A, IT = 28 A", "I1 = 4 A, I2 = 4 A, I3 = 5 A, IT = 13 A"],
+        ans: 0,
+        exp: "I1 = 120/15 = 8 A | I2 = 120/15 = 8 A | I3 = 120/12 = 10 A | IT = 8 + 8 + 10 = 26 A."
+      },
+      {
+        id: 54, category: 'problems',
+        q: "54. [Problem 23] Find the total resistance RT of a 2 Ω, a 4 Ω, and an 8 Ω resistor connected in parallel.",
+        svg: CIRCUITS.parallel23,
+        options: ["1.14 Ω (8/7 Ω)", "14 Ω", "0.875 Ω", "2.5 Ω"],
+        ans: 0,
+        exp: "1/RT = 1/2 + 1/4 + 1/8 = 7/8 ← RT = 8/7 = 1.14 Ω."
+      },
+      {
+        id: 55, category: 'problems',
+        q: "55. [Problem 24] Find the total resistance RT of a 6 Ω and an 18 Ω resistor connected in parallel.",
+        options: ["4.5 Ω", "24 Ω", "12 Ω", "3 Ω"],
+        ans: 0,
+        exp: "RT = (6 × 18) / (6 + 18) = 108 / 24 = 4.5 Ω."
+      },
+      {
+        id: 56, category: 'problems',
+        q: "56. [Problem 25] Total current IT = 18 A divides between two parallel resistors R1 = 3 Ω and R2 = 6 Ω. Find branch currents I1 and I2.",
+        options: ["I1 = 12 A, I2 = 6 A", "I1 = 6 A, I2 = 12 A", "I1 = 9 A, I2 = 9 A", "I1 = 15 A, I2 = 3 A"],
+        ans: 0,
+        exp: "I1 = 18 × (6 / (3+6)) = 12 A | I2 = 18 - 12 = 6 A."
+      },
+      {
+        id: 57, category: 'problems',
+        q: "57. [Problem 26] A spotlight of unknown resistance Rx is placed in parallel with a 75 Ω lighter across 12 V. If total current IT = 0.8 A, find Rx.",
+        options: ["18.8 Ω (18.75 Ω)", "15 Ω", "60 Ω", "90 Ω"],
+        ans: 0,
+        exp: "RT = 12 / 0.8 = 15 Ω | Rx = (75 × 15) / (75 - 15) = 1125 / 60 = 18.75 ≈ 18.8 Ω."
+      },
+      {
+        id: 58, category: 'problems',
+        q: "58. [Problem 27] Total current IT = 30 mA splits between two parallel resistors R1 = 72 kΩ and R2 = 18 kΩ. Find I1 and I2.",
+        options: ["I1 = 6 mA, I2 = 24 mA", "I1 = 24 mA, I2 = 6 mA", "I1 = 15 mA, I2 = 15 mA", "I1 = 10 mA, I2 = 20 mA"],
+        ans: 0,
+        exp: "I1 = 30 × (18 / (18+72)) = 6 mA | I2 = 30 × (72 / 90) = 24 mA."
+      },
+      {
+        id: 59, category: 'problems',
+        q: "59. [Problem 28] By Kirchhoff's Current Law (KCL), if current I1 enters node P and currents I2, I3, I4 leave node P, what is the equation for I1?",
+        options: ["I1 = I2 + I3 + I4", "I1 + I2 + I3 + I4 = 0", "I1 = I2 - I3 - I4", "I1 = (I2 + I3) / I4"],
+        ans: 0,
+        exp: "مجموع التيارات الداخلة للعقدة يساوي مجموع التيارات الخارجة منها: I1 = I2 + I3 + I4."
+      },
+      {
+        id: 60, category: 'problems',
+        q: "60. [Problem 29] In the parallel node circuit shown (IT = 30 A, I1 = 12 A, I2 = 10 A), find I4 (between nodes a & b) and I3.",
+        svg: CIRCUITS.kcl29,
+        options: ["I4 = 18 A, I3 = 8 A", "I4 = 22 A, I3 = 8 A", "I4 = 18 A, I3 = 12 A", "I4 = 8 A, I3 = 18 A"],
+        ans: 0,
+        exp: "At node a: I4 = 30 - 12 = 18 A | At node b: I3 = 18 - 10 = 8 A."
+      },
+      {
+        id: 61, category: 'problems',
+        q: "61. [Problem 30] An unknown resistance Rx is measured by a balanced Wheatstone bridge. If R1/R2 = 1/200 and R3 = 800 Ω, find Rx.",
+        options: ["4 Ω", "160,000 Ω", "200 Ω", "0.25 Ω"],
+        ans: 0,
+        exp: "Rx = (R1 / R2) × R3 = (1 / 200) × 800 = 4 Ω."
+      },
+      {
+        id: 62, category: 'problems',
+        q: "62. [Problem 31] In a closed loop with source VA = 15 V and voltage drops V1 = 3 V, V2 = 6 V, V3 = 2 V, and an opposing source VB, find VB using KVL.",
+        options: ["4 V", "26 V", "11 V", "6 V"],
+        ans: 0,
+        exp: "15 - 3 - 6 - VB - 2 = 0 ← VB = 15 - 11 = 4 V."
+      },
+      {
+        id: 63, category: 'problems',
+        q: "63. [Problem 32] Using the Superposition Theorem for the circuit shown (V1 = 3 V, V2 = 4.5 V, R1 = R2 = R3 = 1 Ω), find branch currents I1, I2, and I3.",
+        svg: CIRCUITS.superpos32,
+        options: ["I1 = 0.5 A, I2 = 2 A, I3 = 2.5 A", "I1 = 2 A, I2 = 3 A, I3 = 5 A", "I1 = 1.5 A, I2 = 1.5 A, I3 = 3 A", "I1 = 1 A, I2 = 2 A, I3 = 3 A"],
+        ans: 0,
+        exp: "From V1: I1'=2A, I2'=-1A, I3'=1A | From V2: I2''=3A, I1''=-1.5A, I3''=1.5A | Total: I1=0.5A, I2=2A, I3=2.5A."
+      },
+      {
+        id: 64, category: 'problems',
+        q: "64. [Problem 33] Find the Thevenin equivalent (VTh and RTh) at terminals a and b for the circuit shown (V = 10 V, R1 = 4 Ω, R2 = 6 Ω).",
+        svg: CIRCUITS.thevenin33,
+        options: ["VTh = 6 V, RTh = 2.4 Ω", "VTh = 4 V, RTh = 10 Ω", "VTh = 10 V, RTh = 2.4 Ω", "VTh = 6 V, RTh = 6 Ω"],
+        ans: 0,
+        exp: "RTh = (4×6)/(4+6) = 2.4 Ω | VTh = 10 × (6 / (4+6)) = 6 V."
+      },
+      {
+        id: 65, category: 'problems',
+        q: "65. [Problem 34] If a load resistor RL = 3.6 Ω is connected across terminals a and b of the previous Thevenin circuit (VTh = 6 V, RTh = 2.4 Ω), find load current IL and load voltage VL.",
+        svg: CIRCUITS.thevenin33,
+        options: ["IL = 1 A, VL = 3.6 V", "IL = 2.5 A, VL = 6 V", "IL = 1.67 A, VL = 6 V", "IL = 0.5 A, VL = 1.8 V"],
+        ans: 0,
+        exp: "IL = VTh / (RTh + RL) = 6 / (2.4 + 3.6) = 1 A | VL = IL × RL = 1 × 3.6 = 3.6 V."
+      },
+      {
+        id: 66, category: 'problems',
+        q: "66. [Problem 35] If a 10-V battery has an internal resistance Ri = 5 Ω, what is the maximum power that can be delivered to a load resistor?",
+        options: ["5 W (at RL = 5 Ω)", "20 W (at RL = 5 Ω)", "10 W (at RL = 10 Ω)", "2.5 W (at RL = 2.5 Ω)"],
+        ans: 0,
+        exp: "Max power occurs when RL = Ri = 5 Ω | I = 10 / (5+5) = 1 A | PL = I² × RL = 1² × 5 = 5 W."
+      },
+      {
+        id: 67, category: 'problems',
+        q: "67. [Problem 36] Using Mesh Analysis for the two-mesh circuit shown (VA = 58 V, VB = 10 V, R1 = 4 Ω, R2 = 3 Ω, R3 = 2 Ω), find mesh currents I1, I2 and branch current Ida.",
+        svg: CIRCUITS.mesh36,
+        options: ["I1 = 10 A, I2 = 4 A, Ida = 6 A", "I1 = 6 A, I2 = 4 A, Ida = 10 A", "I1 = 14.5 A, I2 = 5 A, Ida = 9.5 A", "I1 = 8 A, I2 = 2 A, Ida = 6 A"],
+        ans: 0,
+        exp: "Mesh 1: 7I1 - 3I2 = 58 | Mesh 2: 3I1 - 5I2 = 10 ← I1 = 10 A, I2 = 4 A, Ida = I1 - I2 = 6 A."
+      },
+      {
+        id: 68, category: 'problems',
+        q: "68. [Problem 37] In a two-mesh circuit where Mesh 1 has VA = 85 V, R1 = 10 Ω, shared source VB = 45 V, and Mesh 2 has R2 = 5 Ω across VB, find I1 and I2.",
+        options: ["I1 = 4 A, I2 = 9 A", "I1 = 8.5 A, I2 = 9 A", "I1 = 13 A, I2 = 9 A", "I1 = 4 A, I2 = 4 A"],
+        ans: 0,
+        exp: "Mesh 1: 85 - 10I1 - 45 = 0 ← I1 = 4 A | Mesh 2: 45 - 5I2 = 0 ← I2 = 9 A."
+      },
+      {
+        id: 69, category: 'problems',
+        q: "69. [Problem 38] Solve the two-mesh circuit with VA = 110 V, VB = 190 V, R1 = 5 Ω, R2 = 5 Ω, R3 = 15 Ω, R4 = 20 Ω for mesh currents I1 and I2.",
+        options: ["I1 = -6 A, I2 = 4 A", "I1 = 6 A, I2 = 4 A", "I1 = -4 A, I2 = 6 A", "I1 = 10 A, I2 = 4 A"],
+        ans: 0,
+        exp: "Mesh 1: -10I1 + 5I2 = 80 | Mesh 2: 5I1 - 40I2 = -190 ← I2 = 4 A, I1 = -6 A."
+      },
+      {
+        id: 70, category: 'problems',
+        q: "70. [Problem 39] Using Node-Voltage Analysis for the circuit with VA = 58 V (R1 = 4 Ω), center node N (R2 = 3 Ω to ground), and VB = 10 V (R3 = 2 Ω), find node voltage VN.",
+        svg: CIRCUITS.mesh36,
+        options: ["18 V", "24 V", "12 V", "34 V"],
+        ans: 0,
+        exp: "VN/3 = (58 - VN)/4 + (10 - VN)/2 ← Multiply by 12: 4VN = 174 - 3VN + 60 - 6VN ← 13VN = 234 ← VN = 18 V."
+      },
+      {
+        id: 71, category: 'problems',
+        q: "71. [Problem 40] What is the value of inductance L of a coil that induces 20 V when the current through the coil changes from 12 A to 20 A in 2 seconds?",
+        options: ["5 H", "2.5 H", "10 H", "40 H"],
+        ans: 0,
+        exp: "Δi / Δt = (20 - 12) / 2 = 4 A/s | L = vL / (Δi/Δt) = 20 / 4 = 5 H."
+      },
+      {
+        id: 72, category: 'problems',
+        q: "72. [Problem 41] A coil has an inductance of 50 μH. What voltage is induced across the coil when the rate of change of current is 10,000 A/s?",
+        options: ["0.5 V", "5 V", "50 V", "0.05 V"],
+        ans: 0,
+        exp: "vL = L × (Δi/Δt) = (50 × 10⁻⁶) × 10⁴ = 0.5 V."
+      },
+      {
+        id: 73, category: 'problems',
+        q: "73. [Problem 42] A resonant tank circuit consists of a 20-mH coil operating at a frequency of 950 kHz. What is the inductive reactance XL of the coil?",
+        options: ["119,300 Ω (119.3 kΩ)", "19,000 Ω", "11,930 Ω", "1.19 MΩ"],
+        ans: 0,
+        exp: "XL = 2πfL = 6.28 × (950 × 10³) × (20 × 10⁻³) = 119,320 ≈ 119,300 Ω."
+      },
+      {
+        id: 74, category: 'problems',
+        q: "74. [Problem 43] What must the inductance L of a coil be in order that it have an inductive reactance of 942 Ω at a frequency of 60 kHz?",
+        options: ["2.5 mH", "25 mH", "0.25 mH", "5 mH"],
+        ans: 0,
+        exp: "L = XL / (2πf) = 942 / (6.28 × 60 × 10³) = 2.5 × 10⁻³ H = 2.5 mH."
+      },
+      {
+        id: 75, category: 'problems',
+        q: "75. [Problem 44] A tuning coil in a radio transmitter has an inductance of 300 μH. At what frequency will it have an inductive reactance of 3768 Ω?",
+        options: ["2 MHz", "200 kHz", "20 MHz", "60 Hz"],
+        ans: 0,
+        exp: "f = XL / (2πL) = 3768 / (6.28 × 300 × 10⁻⁶) = 2 × 10⁶ Hz = 2 MHz."
+      },
+      {
+        id: 76, category: 'problems',
+        q: "76. [Problem 45] The primary coil of a power transformer has an inductance of 30 mH with negligible resistance. Find its reactance XL at 60 Hz and the current drawn from a 120-V line.",
+        options: ["XL = 11.3 Ω, IL = 10.6 A", "XL = 1.8 Ω, IL = 66.7 A", "XL = 113 Ω, IL = 1.06 A", "XL = 22.6 Ω, IL = 5.3 A"],
+        ans: 0,
+        exp: "XL = 6.28 × 60 × (30 × 10⁻³) = 11.3 Ω | IL = 120 / 11.3 = 10.6 A."
+      },
+      {
+        id: 77, category: 'problems',
+        q: "77. [Problem 46] A 10-H and a 12-H choke are connected in series far apart (no mutual inductance). What is the total inductance LT?",
+        options: ["22 H", "5.45 H", "2 H", "120 H"],
+        ans: 0,
+        exp: "LT = L1 + L2 = 10 + 12 = 22 H."
+      },
+      {
+        id: 78, category: 'problems',
+        q: "78. [Problem 47] The 10-H and 12-H chokes are coupled with a mutual inductance LM = 7 H. Find total inductance for (a) series-aiding and (b) series-opposing.",
+        options: ["(a) 36 H, (b) 8 H", "(a) 29 H, (b) 15 H", "(a) 22 H, (b) 14 H", "(a) 44 H, (b) 0 H"],
+        ans: 0,
+        exp: "Series-aiding: LT = 10 + 12 + 2(7) = 36 H | Series-opposing: LT = 10 + 12 - 2(7) = 8 H."
+      },
+      {
+        id: 79, category: 'problems',
+        q: "79. [Problem 48] An RL series AC circuit has a current of 1 A peak with R = 50 Ω and XL = 50 Ω. Calculate VR, VL, VT, and phase angle θ.",
+        options: ["VR = 50 V, VL = 50 V, VT = 70.7 V, θ = 45°", "VR = 50 V, VL = 50 V, VT = 100 V, θ = 90°", "VR = 25 V, VL = 25 V, VT = 35.35 V, θ = 45°", "VR = 50 V, VL = 50 V, VT = 50 V, θ = 0°"],
+        ans: 0,
+        exp: "VR = 50 V | VL = 50 V | VT = √(50² + 50²) = 70.7 V | θ = arctan(50/50) = 45°."
+      },
+      {
+        id: 80, category: 'problems',
+        q: "80. [Problem 49] An RL parallel circuit has 100-V peak applied across R = 20 Ω and XL = 20 Ω. Find IR, IL, IT, and phase angle θ.",
+        options: ["IR = 5 A, IL = 5 A, IT = 7.07 A, θ = -45°", "IR = 5 A, IL = 5 A, IT = 10 A, θ = 45°", "IR = 20 A, IL = 20 A, IT = 28.28 A, θ = -45°", "IR = 2.5 A, IL = 2.5 A, IT = 3.53 A, θ = 0°"],
+        ans: 0,
+        exp: "IR = 100/20 = 5 A | IL = 100/20 = 5 A | IT = √(5² + 5²) = 7.07 A | θ = arctan(-5/5) = -45°."
+      },
+      {
+        id: 81, category: 'problems',
+        q: "81. [Problem 50] What is the total impedance ZT of a 200 Ω resistor in parallel with a 400 Ω inductive reactance XL?",
+        options: ["178.6 Ω", "600 Ω", "133.3 Ω", "447.2 Ω"],
+        ans: 0,
+        exp: "Assume V=400V: IR = 2A, IL = 1A | IT = √(2²+1²) = 2.24 A | ZT = 400 / 2.24 = 178.6 Ω."
+      },
+      {
+        id: 82, category: 'problems',
+        q: "82. [Problem 51] What is the capacitive reactance XC of a 0.001-F capacitor at 60 Hz?",
+        options: ["2.65 Ω", "26.5 Ω", "0.377 Ω", "60 Ω"],
+        ans: 0,
+        exp: "XC = 1 / (2πfC) = 0.159 / (60 × 0.001) = 2.65 Ω."
+      },
+      {
+        id: 83, category: 'problems',
+        q: "83. [Problem 52] A capacitor in a telephone circuit has a capacitance of 3 μF. What current flows through it when 15 V at 800 Hz is impressed across it?",
+        options: ["226 mA (0.226 A)", "66.25 mA", "15 mA", "1.5 A"],
+        ans: 0,
+        exp: "XC = 0.159 / (800 × 3 × 10⁻⁶) = 66.25 Ω | IC = 15 / 66.25 = 0.226 A = 226 mA."
+      },
+      {
+        id: 84, category: 'problems',
+        q: "84. [Problem 53] An RC series AC circuit has a current of 1 A peak with R = 50 Ω and XC = 120 Ω. Calculate VR, VC, VT, and phase angle θ.",
+        options: ["VR = 50 V, VC = 120 V, VT = 130 V, θ = -67.4°", "VR = 50 V, VC = 120 V, VT = 170 V, θ = 67.4°", "VR = 120 V, VC = 50 V, VT = 130 V, θ = -22.6°", "VR = 50 V, VC = 120 V, VT = 70 V, θ = -45°"],
+        ans: 0,
+        exp: "VR = 50 V | VC = 120 V | VT = √(50² + 120²) = 130 V | θ = arctan(-120/50) = -67.4°."
+      },
+      {
+        id: 85, category: 'problems',
+        q: "85. [Problem 54] A 40 Ω capacitive reactance XC and a 30 Ω resistor R are connected in series. Calculate total impedance Z.",
+        options: ["50 Ω", "70 Ω", "10 Ω", "25 Ω"],
+        ans: 0,
+        exp: "Z = √(R² + XC²) = √(30² + 40²) = √2500 = 50 Ω."
+      }
+    ];
+
+    let userAnswers = {};
+    let currentFilter = 'all';
+    let selectedStartMode = 'all';
+
+    function selectMode(mode) {
+      selectedStartMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.className = 'mode-btn border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-semibold text-xs py-2.5 px-3 rounded-xl transition';
+      });
+      const activeBtn = document.getElementById('mode-' + mode);
+      if (activeBtn) {
+        activeBtn.className = 'mode-btn border-2 border-indigo-600 bg-indigo-50 text-indigo-800 font-bold text-xs py-2.5 px-3 rounded-xl transition';
+      }
+    }
+
+    function startExam() {
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('liveHeader').classList.remove('hidden');
+      document.getElementById('examContainer').classList.remove('hidden');
+      filterQuestions(selectedStartMode);
+      updateStats();
+    }
+
+    function filterQuestions(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.className = 'filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
+      const activeTab = document.getElementById('tab-' + filter);
+      if (activeTab) {
+        activeTab.className = 'filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+      }
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsList');
+      container.innerHTML = '';
+
+      const filtered = QUESTIONS.filter(item => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'theory') return item.category === 'mcq' || item.category === 'complete';
+        return item.category === currentFilter;
+      });
+
+      filtered.forEach(item => {
+        const answeredIdx = userAnswers[item.id];
+        const isAnswered = answeredIdx !== undefined;
+        const isCorrect = isAnswered && answeredIdx === item.ans;
+
+        const card = document.createElement('div');
+        card.id = 'q-card-' + item.id;
+        card.className = `bg-white rounded-2xl border p-5 sm:p-6 shadow-sm transition-all ${
+          isAnswered
+            ? (isCorrect ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-rose-300 ring-1 ring-rose-100')
+            : 'border-slate-200/90'
+        }`;
+
+        const badgeMap = {
+          mcq: { text: 'MCQ', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+          complete: { text: 'Complete', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+          problems: { text: 'Circuit Problem', cls: 'bg-amber-50 text-amber-700 border-amber-200' }
+        };
+        const badge = badgeMap[item.category];
+
+        let statusBadge = '';
+        if (isAnswered) {
+          statusBadge = isCorrect
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">✓ Correct</span>`
+            : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">✕ Wrong</span>`;
+        }
+
+        const circuitHtml = item.svg
+          ? `<div class="circuit-box my-3.5 p-2 bg-slate-50 rounded-xl border border-slate-200/80">${item.svg}</div>`
+          : '';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const optionsHtml = item.options.map((opt, idx) => {
+          let btnStyle = 'border-slate-200 bg-slate-50/60 hover:bg-indigo-50/70 hover:border-indigo-300 text-slate-800';
+          let circleStyle = 'bg-white border-slate-300 text-slate-600';
+          let iconHtml = '';
+
+          if (isAnswered) {
+            if (idx === item.ans) {
+              btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+              circleStyle = 'bg-emerald-600 border-emerald-600 text-white';
+              iconHtml = `<span class="text-emerald-600 font-extrabold text-sm">✓</span>`;
+            } else if (idx === answeredIdx && idx !== item.ans) {
+              btnStyle = 'border-rose-500 bg-rose-50 text-rose-950 font-semibold';
+              circleStyle = 'bg-rose-600 border-rose-600 text-white';
+              iconHtml = `<span class="text-rose-600 font-extrabold text-sm">✕</span>`;
+            } else {
+              btnStyle = 'border-slate-200 bg-slate-50/40 text-slate-400 opacity-75';
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              ${isAnswered ? 'disabled' : ''}
+              onclick="handleAnswer(${item.id}, ${idx})"
+              class="option-card w-full text-left p-3.5 rounded-xl border flex items-center justify-between gap-3 ${btnStyle}"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg border flex-shrink-0 flex items-center justify-center text-xs font-extrabold ${circleStyle}">
+                  ${letters[idx]}
+                </span>
+                <span class="text-sm leading-snug">${opt}</span>
+              </div>
+              ${iconHtml}
+            </button>
+          `;
+        }).join('');
+
+        const expHtml = isAnswered ? `
+          <div class="mt-4 p-3.5 rounded-xl border ${isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-amber-50/80 border-amber-200'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider ${isCorrect ? 'text-emerald-700' : 'text-amber-800'}">
+                ${isCorrect ? 'Well Done • Explanation' : 'Correct Answer & Solution'}
+              </span>
+              <span class="text-xs font-bold text-slate-600">Answer: ${letters[item.ans]}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed arabic-text text-right" dir="auto">
+              ${item.exp}
+            </p>
+          </div>
+        ` : '';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${badge.cls}">
+              ${badge.text}
+            </span>
+            ${statusBadge}
+          </div>
+          <h3 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug mb-3.5">
+            ${item.q}
+          </h3>
+          ${circuitHtml}
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+          ${expHtml}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleAnswer(qId, optIdx) {
+      if (userAnswers[qId] !== undefined) return;
+      userAnswers[qId] = optIdx;
+      renderQuestions();
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      const solvedKeys = Object.keys(userAnswers);
+      const solvedCount = solvedKeys.length;
+      let rightCount = 0;
+      let wrongCount = 0;
+
+      solvedKeys.forEach(key => {
+        const q = QUESTIONS.find(item => item.id === Number(key));
+        if (q && userAnswers[key] === q.ans) {
+          rightCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const percent = solvedCount === 0 ? 0 : Math.round((rightCount / solvedCount) * 100);
+      const progressPct = Math.round((solvedCount / total) * 100);
+
+      document.getElementById('statSolved').textContent = `${solvedCount}/${total}`;
+      document.getElementById('statPercent').textContent = `${percent}%`;
+      document.getElementById('statRight').textContent = rightCount;
+      document.getElementById('statWrong').textContent = wrongCount;
+      document.getElementById('progressBar').style.width = `${progressPct}%`;
+
+      document.getElementById('sumTotal').textContent = `${solvedCount}/${total}`;
+      document.getElementById('sumPercent').textContent = `${percent}%`;
+      document.getElementById('sumRight').textContent = rightCount;
+      document.getElementById('sumWrong').textContent = wrongCount;
+    }
+
+    function resetExam() {
+      userAnswers = {};
+      renderQuestions();
+      updateStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
